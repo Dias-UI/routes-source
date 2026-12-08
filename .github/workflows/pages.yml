@@ -20,6 +20,9 @@ jobs:
           cp index.html site/
           gh release download routes-detector-20261208 --repo "$GITHUB_REPOSITORY" --pattern PROPOSED-routes-detector-20261208-source.zip --output site/routes-detector-20261208/source.zip
           echo 'c8aeb0aa49c09d631a1c56079caa3de580f5e714a229e4d6c3113cdb7bab95af  site/routes-detector-20261208/source.zip' | sha256sum -c -
+          mkdir -p site/routes-detector-20261208-follow-up
+          gh release download routes-detector-20261208-follow-up --repo "$GITHUB_REPOSITORY" --pattern PROPOSED-routes-detector-20261208-follow-up-source.zip --output site/routes-detector-20261208-follow-up/source.zip
+          echo '5d3df505efb5e1d0fe264a4d0d40aa1e6169b5f304692ed5dca6cf9ab17fe5d0  site/routes-detector-20261208-follow-up/source.zip' | sha256sum -c -
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
